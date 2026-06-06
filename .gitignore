@@ -1,0 +1,15 @@
+# macOS
+__MACOSX/
+.DS_Store
+*.pem
+
+# Project images (not needed in repo)
+*.png
+*.jpg
+*.jpeg
+
+# Text extracts
+CUsersRohitDownloadspdf_extract.txt
+
+# Node modules (handled by web/.gitignore too)
+node_modules/
