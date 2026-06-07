@@ -127,22 +127,63 @@ export type Database = {
   };
 };
 
-// ── Clients ───────────────────────────────────────────────────────────────────
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL!;
-const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
-const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
+// ── Clients (lazily instantiated) ─────────────────────────────────────────────
+// We avoid creating the Supabase clients at module-evaluation time because
+// Next.js collects page/route data at build time, which would otherwise crash
+// the build whenever the Supabase env vars aren't configured yet (e.g. before
+// the project's environment variables are set in Vercel). Each client is
+// created on first use and cached.
+
+let _supabase: ReturnType<typeof createClient<Database>> | null = null;
+let _supabaseAdmin: ReturnType<typeof createClient<Database>> | null = null;
+
+function getEnv(name: string): string {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(
+      `Missing environment variable "${name}". Set it in your Vercel project settings ` +
+        `(or web/.env.local for local dev) — see BACKEND_SETUP.md.`,
+    );
+  }
+  return value;
+}
 
 /** Public client — safe for Server Components and client components. */
-export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey);
+export const supabase: ReturnType<typeof createClient<Database>> = new Proxy(
+  {} as ReturnType<typeof createClient<Database>>,
+  {
+    get(_target, prop, receiver) {
+      if (!_supabase) {
+        _supabase = createClient<Database>(
+          getEnv("NEXT_PUBLIC_SUPABASE_URL"),
+          getEnv("NEXT_PUBLIC_SUPABASE_ANON_KEY"),
+        );
+      }
+      return Reflect.get(_supabase, prop, receiver);
+    },
+  },
+);
 
 /**
  * Admin client — bypasses RLS.
  * USE ONLY IN: API routes, webhook handlers, and server actions that need
  * write access without a user context.
  */
-export const supabaseAdmin = createClient<Database>(supabaseUrl, supabaseServiceKey, {
-  auth: { persistSession: false },
-});
+export const supabaseAdmin: ReturnType<typeof createClient<Database>> = new Proxy(
+  {} as ReturnType<typeof createClient<Database>>,
+  {
+    get(_target, prop, receiver) {
+      if (!_supabaseAdmin) {
+        _supabaseAdmin = createClient<Database>(
+          getEnv("NEXT_PUBLIC_SUPABASE_URL"),
+          getEnv("SUPABASE_SERVICE_ROLE_KEY"),
+          { auth: { persistSession: false } },
+        );
+      }
+      return Reflect.get(_supabaseAdmin, prop, receiver);
+    },
+  },
+);
 
 // ── Helper: snake_case row → camelCase Booking ────────────────────────────────
 export function rowToBooking(row: BookingRow): Booking {
