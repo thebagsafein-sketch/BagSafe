@@ -24,6 +24,7 @@ type State = {
   express: boolean;
   name: string;
   phone: string;
+  bookingCode: string;
 };
 
 const steps = [
@@ -46,6 +47,7 @@ export function BookingWizard() {
     express: false,
     name: "",
     phone: "",
+    bookingCode: "",
   });
 
   const totalWeight = useMemo(
@@ -89,12 +91,12 @@ export function BookingWizard() {
             {s.step === 3 && (
               <Frame key="pay">
                 <Header eyebrow="Step 4 · Pay" title="Review & pay" />
-                <PayForm s={s} setS={setS} total={total} onPaid={() => setS((p) => ({ ...p, step: 4 }))} />
+                <PayForm s={s} setS={setS} total={total} onPaid={(code) => setS((p) => ({ ...p, step: 4, bookingCode: code }))} />
               </Frame>
             )}
             {s.step === 4 && (
               <Frame key="done">
-                <DoneScreen />
+                <DoneScreen bookingCode={s.bookingCode} />
               </Frame>
             )}
           </AnimatePresence>
@@ -316,16 +318,77 @@ function PickupForm({ s, setS }: { s: State; setS: (f: (p: State) => State) => v
 function PayForm({
   s, setS, total, onPaid,
 }: {
-  s: State; setS: (f: (p: State) => State) => void; total: number; onPaid: () => void;
+  s: State; setS: (f: (p: State) => State) => void; total: number; onPaid: (code: string) => void;
 }) {
   const [paying, setPaying] = useState(false);
+  const [payError, setPayError] = useState<string | null>(null);
+
   const pay = async () => {
-    setPaying(true);
-    await new Promise((r) => setTimeout(r, 1400));
-    if (typeof window !== "undefined") {
-      confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 }, colors: ["#4F2BFF", "#8B5CFF", "#E8FF5C", "#0B0B10"] });
+    if (!s.name.trim() || !s.phone.trim()) {
+      setPayError("Please enter your name and phone number.");
+      return;
     }
-    onPaid();
+    setPayError(null);
+    setPaying(true);
+
+    try {
+      // ── Step 1: Create booking in Supabase ────────────────────────────
+      const createRes = await fetch("/api/bookings", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          pnr: s.pnr || undefined,
+          fromAirport: s.from,
+          toAirport: s.to,
+          flightDate: s.date,
+          bags: s.bags,
+          pickupAddress: s.pickup,
+          deliveryAddress: s.dropoff,
+          express: s.express,
+          customerName: s.name,
+          customerPhone: s.phone,
+        }),
+      });
+
+      if (!createRes.ok) {
+        const err = await createRes.json().catch(() => ({ error: "Unknown error" }));
+        throw new Error(err.error ?? "Failed to create booking");
+      }
+
+      const { bookingId, bookingCode } = await createRes.json();
+
+      // ── Step 2: Create Shopify checkout ───────────────────────────────
+      const checkoutRes = await fetch(`/api/bookings/${bookingId}/checkout`, {
+        method: "POST",
+      });
+
+      if (!checkoutRes.ok) {
+        const err = await checkoutRes.json().catch(() => ({ error: "Unknown error" }));
+        throw new Error(err.error ?? "Failed to create checkout");
+      }
+
+      const { checkoutUrl } = await checkoutRes.json();
+
+      // ── Step 3: Confetti → redirect or success screen ────────────────
+      confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 }, colors: ["#4F2BFF", "#8B5CFF", "#E8FF5C", "#0B0B10"] });
+      await new Promise((r) => setTimeout(r, 600));
+
+      if (checkoutUrl === "__DEV_SUCCESS__") {
+        // Dev mock: skip Shopify redirect, show success screen directly
+        onPaid(bookingCode);
+        return;
+      }
+
+      // Production: redirect to Shopify-hosted checkout
+      window.location.href = checkoutUrl;
+      onPaid(bookingCode);
+    } catch (err) {
+      // Use console.warn (not console.error) to avoid triggering the Next.js dev overlay.
+      // The error is already surfaced inline via setPayError below.
+      console.warn("Payment error:", err);
+      setPayError(err instanceof Error ? err.message : "Payment failed. Please try again.");
+      setPaying(false);
+    }
   };
 
   return (
@@ -356,18 +419,24 @@ function PayForm({
         </div>
       </div>
 
-      <Button onClick={pay} size="lg" className="w-full mt-2">
-        {paying ? "Processing…" : `Pay ₹${total.toLocaleString("en-IN")} securely`}
+      {payError && (
+        <div className="rounded-xl bg-rose/10 border border-rose/30 text-rose text-sm px-4 py-3">
+          {payError}
+        </div>
+      )}
+
+      <Button onClick={pay} size="lg" className="w-full mt-2" disabled={paying}>
+        {paying ? "Redirecting to checkout…" : `Pay ₹${total.toLocaleString("en-IN")} securely`}
       </Button>
       <div className="text-[12px] text-ink-soft text-center">
-        Razorpay · UPI / Cards / Netbanking · 256-bit secure
+        Shopify Payments · UPI / Cards / Netbanking · 256-bit secure
       </div>
       <FormStyles />
     </div>
   );
 }
 
-function DoneScreen() {
+function DoneScreen({ bookingCode }: { bookingCode: string }) {
   return (
     <div className="text-center py-10">
       <motion.div
@@ -386,10 +455,10 @@ function DoneScreen() {
         link below.
       </p>
       <div className="mt-7 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-ink text-paper font-mono text-sm">
-        Booking ID · BS-{Math.floor(Math.random() * 9e5 + 1e5)}
+        Booking ID · {bookingCode || "—"}
       </div>
       <div className="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="/track/BS-241290" className="inline-flex h-12 px-6 rounded-full bg-brand text-paper items-center font-medium">
+        <a href={`/track/${bookingCode}`} className="inline-flex h-12 px-6 rounded-full bg-brand text-paper items-center font-medium">
           Track my bag <ArrowRight size={16} weight="bold" className="ml-2" />
         </a>
         <a href="/" className="inline-flex h-12 px-6 rounded-full border border-line-strong items-center font-medium">

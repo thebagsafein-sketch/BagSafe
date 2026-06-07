@@ -13,3 +13,13 @@ CUsersRohitDownloadspdf_extract.txt
 
 # Node modules (handled by web/.gitignore too)
 node_modules/
+
+# Local dev-only helper scripts
+run_claude_code.bat
+run_dev.bat
+run_tsc_check.bat
+web/_dev.bat
+web/_dev.ps1
+web/_start.vbs
+_tmp_*
+web/_tmp_*
