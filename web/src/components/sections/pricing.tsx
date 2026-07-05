@@ -37,13 +37,13 @@ export function Pricing() {
             className="rounded-[28px] text-paper p-7 md:p-9 relative overflow-hidden"
             style={{
               background: "#110F21",
-              boxShadow: "0 20px 60px -16px rgba(79,43,255,0.30), 0 0 0 1px rgba(255,255,255,0.06)",
+              boxShadow: "0 20px 60px -16px rgba(58,70,157,0.30), 0 0 0 1px rgba(255,255,255,0.06)",
             }}
           >
             {/* Muted gradient */}
             <div
               className="absolute inset-0 opacity-60 pointer-events-none"
-              style={{ backgroundImage: "radial-gradient(ellipse 70% 55% at 92% -8%, rgba(79,43,255,0.45), transparent 58%)" }}
+              style={{ backgroundImage: "radial-gradient(ellipse 70% 55% at 92% -8%, rgba(58,70,157,0.45), transparent 58%)" }}
             />
 
             <div className="relative">
@@ -67,7 +67,7 @@ export function Pricing() {
                       onChange={e => setWeight(Number(e.target.value))}
                       className="w-full"
                       style={{
-                        background: `linear-gradient(to right, #7B52FF 0%, #7B52FF ${pct}%, rgba(255,255,255,0.10) ${pct}%, rgba(255,255,255,0.10) 100%)`,
+                        background: `linear-gradient(to right, #6777BA 0%, #6777BA ${pct}%, rgba(255,255,255,0.10) ${pct}%, rgba(255,255,255,0.10) 100%)`,
                       }}
                     />
                   );
@@ -132,7 +132,7 @@ export function Pricing() {
                   background: "var(--brand)",
                   borderColor: "var(--brand)",
                   color: "#FAF9FF",
-                  boxShadow: "0 14px 40px -12px rgba(79,43,255,0.42)",
+                  boxShadow: "0 14px 40px -12px rgba(58,70,157,0.42)",
                 } : {
                   background: "var(--surface)",
                   borderColor: "var(--line)",

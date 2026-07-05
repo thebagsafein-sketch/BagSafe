@@ -9,9 +9,9 @@ const features = [
     icon: Clock,
     title: "Last-minute ready",
     body: "Forgot to plan ahead? We can pick up your bags within 10 minutes. No advance booking required.",
-    iconBg: "rgba(79,43,255,0.18)",
-    iconBorder: "rgba(79,43,255,0.28)",
-    iconColor: "#A882FF",
+    iconBg: "rgba(58,70,157,0.18)",
+    iconBorder: "rgba(58,70,157,0.28)",
+    iconColor: "#9FA7D4",
   },
   {
     icon: Tag,
@@ -25,9 +25,9 @@ const features = [
     icon: MapPin,
     title: "Friendly live tracking",
     body: "Know where your bags are at every moment. WhatsApp updates with photos at each checkpoint.",
-    iconBg: "rgba(79,43,255,0.18)",
-    iconBorder: "rgba(79,43,255,0.28)",
-    iconColor: "#A882FF",
+    iconBg: "rgba(58,70,157,0.18)",
+    iconBorder: "rgba(58,70,157,0.28)",
+    iconColor: "#9FA7D4",
   },
   {
     icon: House,
@@ -57,8 +57,8 @@ export function StressedTravelers() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background: [
-            "radial-gradient(ellipse 55% 48% at 80% 12%, rgba(79,43,255,0.16), transparent 62%)",
-            "radial-gradient(ellipse 45% 38% at 12% 80%, rgba(123,82,255,0.10), transparent 58%)",
+            "radial-gradient(ellipse 55% 48% at 80% 12%, rgba(58,70,157,0.16), transparent 62%)",
+            "radial-gradient(ellipse 45% 38% at 12% 80%, rgba(103,119,186,0.10), transparent 58%)",
           ].join(", "),
         }}
       />
@@ -124,7 +124,7 @@ export function StressedTravelers() {
               key={s.label}
               className="flex flex-col items-center justify-center py-9 px-6 text-center"
               style={{
-                background: i === 1 ? "rgba(79,43,255,0.14)" : "rgba(255,255,255,0.025)",
+                background: i === 1 ? "rgba(58,70,157,0.14)" : "rgba(255,255,255,0.025)",
                 borderRight: i < 2 ? "1px solid rgba(255,255,255,0.06)" : "none",
               }}
             >
@@ -165,8 +165,8 @@ function FeatureCard({ feature, index }: { feature: (typeof features)[number]; i
       className="flex flex-col gap-4 rounded-[20px] p-6 transition-all duration-350"
       style={{ background: "rgba(255,255,255,0.032)", border: "1px solid rgba(255,255,255,0.065)" }}
       onMouseEnter={e => {
-        (e.currentTarget as HTMLDivElement).style.background = "rgba(79,43,255,0.09)";
-        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(79,43,255,0.20)";
+        (e.currentTarget as HTMLDivElement).style.background = "rgba(58,70,157,0.09)";
+        (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(58,70,157,0.20)";
       }}
       onMouseLeave={e => {
         (e.currentTarget as HTMLDivElement).style.background = "rgba(255,255,255,0.032)";

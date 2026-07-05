@@ -191,7 +191,7 @@ function StepCard({ step, index }: { step: (typeof steps)[number]; index: number
 
       {/* Content card */}
       <div
-        className="flex-1 rounded-[18px] p-5 transition-all duration-300 relative overflow-hidden group-hover:shadow-[0_4px_20px_-6px_rgba(79,43,255,0.12)]"
+        className="flex-1 rounded-[18px] p-5 transition-all duration-300 relative overflow-hidden group-hover:shadow-[0_4px_20px_-6px_rgba(58,70,157,0.12)]"
         style={{ background: "var(--surface)", border: "1px solid var(--line)", boxShadow: "var(--shadow-card)" }}
       >
         {/* Left accent bar on hover */}

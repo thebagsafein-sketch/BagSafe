@@ -21,7 +21,7 @@ export function ThemeToggle({ compact = false }: { compact?: boolean }) {
       }`}
       style={{
         background: isDark ? "var(--surface-3)" : "var(--surface)",
-        borderColor: isDark ? "rgba(123,82,255,0.18)" : "var(--line)",
+        borderColor: isDark ? "rgba(103,119,186,0.18)" : "var(--line)",
       }}
     >
       <AnimatePresence mode="wait" initial={false}>

@@ -2,7 +2,7 @@
 
 /* ─────────────────────────────────────────────────────────
    DESIGN PHILOSOPHY: Muted · Readable · Comfortable
-   – Brand colours (purple #4F2BFF, lime #E8FF5C) used as
+   – Brand colours (indigo #3A469D, lime #D4F050) used as
      true accents, not as backgrounds
    – Ink tones have a warm purple undertone → easier on eyes
    – Surface colours are slightly warm, never pure white
@@ -28,10 +28,10 @@
   --line-strong: rgba(28,27,46,0.14);
 
   /* Brand & accents — intact, used sparingly */
-  --brand:      #4F2BFF;
-  --brand-2:    #7B52FF;       /* slightly warmer than before     */
-  --brand-soft: #EDE9FF;
-  --accent:     #D4F050;       /* lime — very slightly muted      */
+  --brand:      #3A469D;       /* BagSafe indigo (from logo mark)  */
+  --brand-2:    #6777BA;       /* lighter indigo (logo mid-tone)   */
+  --brand-soft: #EAF0F9;       /* pale indigo tint (logo highlight)*/
+  --accent:     #D4F050;       /* lime — complementary energy      */
   --rose:       #E85858;
   --amber:      #E8A030;
 
@@ -39,11 +39,11 @@
   --shadow-card: 0 1px 0 rgba(28,27,46,0.04),
                  0 8px 24px -12px rgba(28,27,46,0.10);
   --shadow-pop:  0 4px 0 -2px rgba(28,27,46,0.04),
-                 0 16px 36px -16px rgba(79,43,255,0.22);
-  --shadow-glow: 0 0 0 1px rgba(79,43,255,0.10),
-                 0 6px 24px -6px rgba(79,43,255,0.20);
-  --shadow-lift: 0 16px 48px -16px rgba(79,43,255,0.18),
-                 0 0 0 1px rgba(79,43,255,0.06);
+                 0 16px 36px -16px rgba(58,70,157,0.28);
+  --shadow-glow: 0 0 0 1px rgba(58,70,157,0.12),
+                 0 6px 24px -6px rgba(58,70,157,0.24);
+  --shadow-lift: 0 16px 48px -16px rgba(58,70,157,0.22),
+                 0 0 0 1px rgba(58,70,157,0.08);
 
   --grain-strength: 0.10;
   color-scheme: light;
@@ -67,10 +67,10 @@
   --line-strong: rgba(234,232,244,0.14);
 
   /* Brand & accents */
-  --brand:      #7B52FF;       /* lifted for dark contrast        */
-  --brand-2:    #A882FF;
-  --brand-soft: #1E1C35;
-  --accent:     #D4F050;       /* same muted lime                 */
+  --brand:      #6777BA;       /* lifted indigo for dark contrast */
+  --brand-2:    #9FA7D4;       /* pastel indigo (logo gradient)   */
+  --brand-soft: #1B1E3C;       /* deep indigo tint                */
+  --accent:     #D4F050;       /* same lime accent                */
   --rose:       #E87070;
   --amber:      #F0B040;
 
@@ -78,11 +78,11 @@
   --shadow-card: 0 1px 0 rgba(0,0,0,0.35),
                  0 8px 24px -8px rgba(0,0,0,0.45);
   --shadow-pop:  0 0 0 1px rgba(234,232,244,0.05),
-                 0 16px 40px -16px rgba(123,82,255,0.40);
-  --shadow-glow: 0 0 0 1px rgba(123,82,255,0.14),
-                 0 6px 24px -6px rgba(123,82,255,0.32);
-  --shadow-lift: 0 16px 48px -16px rgba(123,82,255,0.30),
-                 0 0 0 1px rgba(123,82,255,0.10);
+                 0 16px 40px -16px rgba(103,119,186,0.45);
+  --shadow-glow: 0 0 0 1px rgba(103,119,186,0.18),
+                 0 6px 24px -6px rgba(103,119,186,0.36);
+  --shadow-lift: 0 16px 48px -16px rgba(103,119,186,0.34),
+                 0 0 0 1px rgba(103,119,186,0.12);
 
   --grain-strength: 0.07;
   color-scheme: dark;
@@ -227,8 +227,8 @@ section, header, footer, aside, nav, article {
 
 /* ── Glow pulse ────────────────────────────────────────── */
 @keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 14px rgba(79,43,255,0.30), 0 0 28px rgba(79,43,255,0.12); }
-  50%       { box-shadow: 0 0 24px rgba(79,43,255,0.50), 0 0 48px rgba(79,43,255,0.22); }
+  0%, 100% { box-shadow: 0 0 14px rgba(58,70,157,0.34), 0 0 28px rgba(58,70,157,0.14); }
+  50%       { box-shadow: 0 0 24px rgba(58,70,157,0.55), 0 0 48px rgba(58,70,157,0.26); }
 }
 .animate-glow-pulse { animation: glow-pulse 3.5s ease-in-out infinite; }
 
@@ -398,12 +398,24 @@ input[type="range"]::-webkit-slider-thumb:hover {
 }
 .pin-ripple { animation: pin-ripple 2.2s ease-out infinite; }
 
+/* ── Digital map scan line ─────────────────────────────── */
+@keyframes digital-map-scan {
+  0%   { transform: translateY(0);    opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 1; }
+  100% { transform: translateY(470px); opacity: 0; }
+}
+.digital-map-scan {
+  animation: digital-map-scan 4.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  transform-box: fill-box;
+}
+
 /* ── Comparison column ─────────────────────────────────── */
 .comparison-highlight {
-  background: linear-gradient(180deg, rgba(79,43,255,0.06) 0%, rgba(79,43,255,0.03) 100%);
+  background: linear-gradient(180deg, rgba(58,70,157,0.08) 0%, rgba(58,70,157,0.04) 100%);
 }
 [data-theme="dark"] .comparison-highlight {
-  background: linear-gradient(180deg, rgba(123,82,255,0.09) 0%, rgba(123,82,255,0.04) 100%);
+  background: linear-gradient(180deg, rgba(103,119,186,0.12) 0%, rgba(103,119,186,0.05) 100%);
 }
 
 /* ── Link hover underline ──────────────────────────────── */

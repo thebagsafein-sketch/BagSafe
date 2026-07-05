@@ -21,7 +21,7 @@ export function BentoWhy() {
           {/* Big card — Pickup */}
           <BentoCard className="col-span-12 md:col-span-7 row-span-2 bg-ink text-paper overflow-hidden">
             <div className="absolute inset-0 opacity-30 pointer-events-none"
-              style={{ backgroundImage: "radial-gradient(700px 350px at 90% 10%, rgba(79,43,255,0.7), transparent), radial-gradient(500px 250px at 0% 100%, rgba(232,255,92,0.25), transparent)" }} />
+              style={{ backgroundImage: "radial-gradient(700px 350px at 90% 10%, rgba(58,70,157,0.7), transparent), radial-gradient(500px 250px at 0% 100%, rgba(232,255,92,0.25), transparent)" }} />
             <div className="relative flex flex-col h-full justify-between p-7 md:p-9">
               <div>
                 <Lightning size={28} className="text-accent" weight="fill" />
@@ -182,7 +182,7 @@ function PickupVisual() {
           viewport={{ once: true }}
           transition={{ duration: 4, ease: [0.22, 1, 0.36, 1], delay: 0.6 }}
         >
-          <circle cx="0" cy="120" r="14" fill="#4F2BFF" stroke="white" strokeWidth="2" />
+          <circle cx="0" cy="120" r="14" fill="#3A469D" stroke="white" strokeWidth="2" />
           <text x="0" y="124" fill="white" fontSize="10" textAnchor="middle">✈</text>
         </motion.g>
       </svg>

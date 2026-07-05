@@ -19,7 +19,7 @@ export function FooterCTA() {
             className="absolute inset-0 pointer-events-none"
             style={{
               backgroundImage: [
-                "radial-gradient(ellipse 80% 65% at 85% 110%, rgba(79,43,255,0.55), transparent 58%)",
+                "radial-gradient(ellipse 80% 65% at 85% 110%, rgba(58,70,157,0.55), transparent 58%)",
                 "radial-gradient(ellipse 45% 36% at 0% 0%, rgba(212,240,80,0.12), transparent 55%)",
               ].join(", "),
             }}
@@ -192,7 +192,7 @@ function Newsletter() {
           className="flex-1 flex items-center h-10 rounded-full border bg-surface transition-all duration-200"
           style={{
             borderColor: focused ? "var(--brand)" : "var(--line-strong)",
-            boxShadow:   focused ? "0 0 0 3px rgba(79,43,255,0.08)" : "none",
+            boxShadow:   focused ? "0 0 0 3px rgba(58,70,157,0.08)" : "none",
           }}
         >
           <input

@@ -39,7 +39,7 @@ export function Comparison() {
               style={{ background: "#110F21" }}
             >
               <div className="absolute inset-0 pointer-events-none" style={{
-                background: "radial-gradient(ellipse 100% 80% at 100% 100%, rgba(79,43,255,0.25), transparent 60%)"
+                background: "radial-gradient(ellipse 100% 80% at 100% 100%, rgba(58,70,157,0.25), transparent 60%)"
               }} />
               <span
                 className="relative text-[9px] font-mono uppercase tracking-wider font-medium px-2 py-0.5 rounded-full"

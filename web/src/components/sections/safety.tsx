@@ -92,7 +92,7 @@ export function Safety() {
                   className="absolute -top-3 -right-3 size-20 rounded-full grid place-items-center text-center font-display leading-tight text-[12px]"
                   style={{
                     background: "var(--brand)", color: "#FAF9FF",
-                    boxShadow: "0 6px 22px rgba(79,43,255,0.38)",
+                    boxShadow: "0 6px 22px rgba(58,70,157,0.38)",
                   }}
                 >
                   Sealed<br />
@@ -113,7 +113,7 @@ export function Safety() {
               viewport={{ once: true }}
               transition={{ delay: i * 0.07, duration: 0.5 }}
               whileHover={{ y: -3 }}
-              className="flex items-start gap-3 rounded-[16px] border border-line bg-surface p-4 transition-all duration-300 hover:shadow-[0_4px_18px_-6px_rgba(79,43,255,0.12)] hover:border-brand/18"
+              className="flex items-start gap-3 rounded-[16px] border border-line bg-surface p-4 transition-all duration-300 hover:shadow-[0_4px_18px_-6px_rgba(58,70,157,0.12)] hover:border-brand/18"
             >
               <div
                 className="size-9 rounded-lg grid place-items-center shrink-0"

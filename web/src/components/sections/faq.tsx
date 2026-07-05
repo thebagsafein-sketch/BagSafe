@@ -136,7 +136,7 @@ export function FAQ() {
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             className="sm:ml-auto inline-flex items-center gap-2 h-10 px-6 rounded-full font-semibold text-[14px] text-paper"
-            style={{ background: "var(--brand)", boxShadow: "0 4px 14px rgba(79,43,255,0.28)" }}
+            style={{ background: "var(--brand)", boxShadow: "0 4px 14px rgba(58,70,157,0.28)" }}
           >
             Chat with us
           </motion.a>

@@ -161,7 +161,7 @@ function Stepper({ current }: { current: number }) {
           <div key={st.id} className="flex-1 flex items-center gap-2 md:gap-3">
             <motion.div
               animate={{
-                backgroundColor: done ? "#4F2BFF" : active ? "#0B0B10" : "#ffffff",
+                backgroundColor: done ? "#3A469D" : active ? "#0B0B10" : "#ffffff",
                 color: done || active ? "#F6F4EE" : "#6F6F7B",
                 borderColor: done || active ? "transparent" : "rgba(11,11,16,0.12)",
               }}
@@ -370,7 +370,7 @@ function PayForm({
       const { checkoutUrl } = await checkoutRes.json();
 
       // ── Step 3: Confetti → redirect or success screen ────────────────
-      confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 }, colors: ["#4F2BFF", "#8B5CFF", "#E8FF5C", "#0B0B10"] });
+      confetti({ particleCount: 120, spread: 90, origin: { y: 0.6 }, colors: ["#3A469D", "#8B5CFF", "#E8FF5C", "#0B0B10"] });
       await new Promise((r) => setTimeout(r, 600));
 
       if (checkoutUrl === "__DEV_SUCCESS__") {
@@ -500,7 +500,7 @@ function AnimatedSmiley() {
           width: 190,
           height: 190,
           background:
-            "radial-gradient(circle, rgba(232,255,92,0.55) 0%, rgba(79,43,255,0.18) 45%, transparent 72%)",
+            "radial-gradient(circle, rgba(232,255,92,0.55) 0%, rgba(58,70,157,0.18) 45%, transparent 72%)",
           filter: "blur(22px)",
         }}
         animate={{ scale: [1, 1.3, 1], opacity: [0.55, 1, 0.55] }}
@@ -527,7 +527,7 @@ function AnimatedSmiley() {
               ease: "easeInOut",
             }}
           >
-            <path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#4F2BFF" />
+            <path d="M5 0 L6 4 L10 5 L6 6 L5 10 L4 6 L0 5 L4 4 Z" fill="#3A469D" />
           </motion.svg>
         );
       })}
@@ -712,7 +712,7 @@ function FormStyles() {
         transition: border-color .15s, box-shadow .15s;
       }
       textarea.input { padding: 12px 16px; height: auto; min-height: 96px; }
-      .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(79,43,255,0.12); }
+      .input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 4px rgba(58,70,157,0.12); }
     `}</style>
   );
 }

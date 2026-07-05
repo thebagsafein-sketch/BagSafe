@@ -361,14 +361,14 @@ function MapVisual({ from, to }: { from: string; to: string }) {
           backgroundSize: "40px 40px",
         }} />
       <div className="absolute inset-0"
-        style={{ backgroundImage: "radial-gradient(600px 300px at 25% 80%, rgba(79,43,255,0.45), transparent), radial-gradient(400px 200px at 80% 20%, rgba(232,255,92,0.18), transparent)" }} />
+        style={{ backgroundImage: "radial-gradient(600px 300px at 25% 80%, rgba(58,70,157,0.45), transparent), radial-gradient(400px 200px at 80% 20%, rgba(232,255,92,0.18), transparent)" }} />
       <svg className="absolute inset-0 w-full h-full" viewBox="0 0 800 500" fill="none">
         <path d="M 80 400 C 220 380 280 280 380 270 S 560 220 720 80" stroke="rgba(246,244,238,0.18)" strokeWidth="3" strokeDasharray="6 8" />
         <motion.path d="M 80 400 C 220 380 280 280 380 270 S 560 220 720 80" stroke="#E8FF5C" strokeWidth="3.5" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: 0.62 }} transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }} />
         <circle cx="80" cy="400" r="10" fill="#E8FF5C" />
         <circle cx="80" cy="400" r="18" fill="transparent" stroke="#E8FF5C" strokeWidth="1.5" opacity="0.5" />
-        <circle cx="720" cy="80" r="10" fill="#4F2BFF" />
-        <circle cx="720" cy="80" r="18" fill="transparent" stroke="#4F2BFF" strokeWidth="1.5" opacity="0.5" />
+        <circle cx="720" cy="80" r="10" fill="#3A469D" />
+        <circle cx="720" cy="80" r="18" fill="transparent" stroke="#3A469D" strokeWidth="1.5" opacity="0.5" />
       </svg>
       <motion.div initial={{ left: "10%", top: "80%" }} animate={{ left: "52%", top: "55%" }} transition={{ duration: 1.8, ease: [0.22, 1, 0.36, 1] }} className="absolute -translate-x-1/2 -translate-y-1/2">
         <span className="relative grid place-items-center">
@@ -394,8 +394,8 @@ function RouteMini() {
   return (
     <svg viewBox="0 0 280 80" className="w-full" fill="none">
       <line x1="20" y1="40" x2="260" y2="40" stroke="rgba(11,11,16,0.1)" strokeWidth="2" strokeDasharray="3 5" />
-      <motion.line x1="20" y1="40" x2="170" y2="40" stroke="#4F2BFF" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.2 }} />
-      <circle cx="20" cy="40" r="6" fill="#4F2BFF" />
+      <motion.line x1="20" y1="40" x2="170" y2="40" stroke="#3A469D" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.2 }} />
+      <circle cx="20" cy="40" r="6" fill="#3A469D" />
       <circle cx="260" cy="40" r="6" fill="#0B0B10" />
       <circle cx="170" cy="40" r="8" fill="#E8FF5C" stroke="#0B0B10" strokeWidth="2" />
     </svg>

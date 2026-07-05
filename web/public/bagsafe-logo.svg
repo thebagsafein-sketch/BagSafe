@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 910" width="1240" height="910" role="img" aria-label="BagSafe logo">
+  <defs>
+    <linearGradient id="wave" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EEF0FA" stop-opacity="0.92"/>
+      <stop offset="0.55" stop-color="#B9BEE6" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#40459E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="safe" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#AEB4DD"/>
+      <stop offset="1" stop-color="#9AA0D2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect width="1240" height="910" fill="#40459E"/>
+
+  <!-- soft shadow behind the B for depth -->
+  <g transform="translate(9,11)" opacity="0.18">
+    <path fill="#1A1E52" fill-rule="evenodd" d="
+      M405 180 L640 180 C712 180 758 222 758 292 C758 344 726 366 668 368
+      C730 372 786 402 786 460 C786 524 730 542 632 542 L405 542 Z
+      M498 232 L604 232 C650 232 674 256 674 292 C674 328 650 344 604 344 L498 344 Z
+      M498 402 L620 402 C672 402 700 428 700 460 C700 492 672 508 620 508 L498 508 Z"/>
+  </g>
+
+  <!-- B -->
+  <path fill="#FAFBFE" fill-rule="evenodd" d="
+    M405 180 L640 180 C712 180 758 222 758 292 C758 344 726 366 668 368
+    C730 372 786 402 786 460 C786 524 730 542 632 542 L405 542 Z
+    M498 232 L604 232 C650 232 674 256 674 292 C674 328 650 344 604 344 L498 344 Z
+    M498 402 L620 402 C672 402 700 428 700 460 C700 492 672 508 620 508 L498 508 Z"/>
+
+  <!-- S swoosh, upper right -->
+  <path fill="none" stroke="#FAFBFE" stroke-width="54" stroke-linecap="round" d="
+    M805 212 C808 188 768 182 738 194 C702 208 704 244 740 257
+    C778 270 804 282 804 312 C804 344 762 352 726 338"/>
+
+  <!-- flowing 'bag' wave, emerges from behind the badge -->
+  <path fill="url(#wave)" d="
+    M712 402 C654 444 620 486 650 532 C662 552 682 552 694 522
+    C710 486 726 448 720 414 C718 404 716 402 712 402 Z"/>
+
+  <!-- navy badge -->
+  <circle cx="712" cy="352" r="92" fill="#202A5C"/>
+
+  <!-- paper airplane -->
+  <g transform="translate(712,352)">
+    <path fill="#FAFBFE" d="M52 -46 L-48 4 L-6 12 L6 46 L20 14 Z"/>
+    <path fill="none" stroke="#202A5C" stroke-width="4" opacity="0.45" d="M-6 12 L20 14 L52 -46"/>
+  </g>
+
+  <!-- wordmark -->
+  <text x="618" y="742" text-anchor="middle"
+        font-family="'Nunito','Poppins','Quicksand','Segoe UI',Arial,sans-serif"
+        font-weight="800" font-size="156" letter-spacing="-2">
+    <tspan fill="#FAFBFE">Bag</tspan><tspan fill="url(#safe)">Safe</tspan>
+  </text>
+</svg>
